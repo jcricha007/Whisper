@@ -1,0 +1,59 @@
+{
+  "benchmark": "tmr-flatplate-sa",
+  "purpose": "solver_evidence",
+  "producer": "REPLACE with actual exporter and runtime",
+  "export_method": "REPLACE with native mesh census, field extraction, history and normalization method",
+  "solver": {
+    "name": "REPLACE",
+    "version": "REPLACE",
+    "turbulence_model": "SA",
+    "spatial_scheme": "REPLACE",
+    "formal_order": 2
+  },
+  "conditions": {
+    "mach": 0.2,
+    "reynolds_per_metre": 5000000.0,
+    "alpha_deg": 0.0
+  },
+  "references": {
+    "area_m2": 2,
+    "length_m": 2,
+    "full_physical_semispan_m": "not applicable"
+  },
+  "frame": "SI metres; +x streamwise, +y wall-normal, +z out-of-plane",
+  "geometry_variant": "TMR plate x=0..2, grid unit=1 m",
+  "domain_bounds_m": [
+    -1,
+    3,
+    0,
+    2,
+    0,
+    1
+  ],
+  "refinement_family": "REPLACE with reviewed grid family",
+  "refinement_description": "REPLACE with this grid settings and controlled refinement",
+  "refined_axes": [
+    "x",
+    "y"
+  ],
+  "qoi": "REPLACE with dimensionless coefficient, normalization and sign",
+  "walls": {
+    "treatment": "wall_resolved",
+    "required_patches": [
+      "surface"
+    ],
+    "tip_patches": [],
+    "minimum_layers": 10,
+    "minimum_area_fraction": 0.99
+  },
+  "files": {
+    "geometry": "geometry.step",
+    "mesh": "mesh.native",
+    "native_config": "native-config.txt",
+    "mesh_metrics": "mesh-metrics.json",
+    "execution": "execution.json",
+    "history": "history.csv",
+    "wall_inventory": "wall-inventory.csv",
+    "wall_samples": "wall-samples.csv"
+  }
+}

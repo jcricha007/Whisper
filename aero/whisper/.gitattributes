@@ -1,0 +1,36 @@
+# These text fixtures have byte-exact SHA-256 identities in their requests.
+# Keep checkout bytes stable even when core.autocrlf=true on Windows.
+examples/geometry/unit_tetrahedron.stl text eol=lf
+examples/section_screening/naca0012.dat text eol=lf
+
+# Byte-pinned upstream sources, fonts, STL examples and prebuilt frontend.
+src/whisper/_vendor/slipstream/** -text
+scripts/setup-slipstream-wsl.sh text eol=lf
+
+# Ubuntu and Windows compare SHA-256 digests of the returned M6 evidence.
+validation/m6_recovery/*.json text eol=lf
+validation/su2_m6/criteria/**/*.json -text
+validation/su2_m6/series/decision/** -text
+validation/su2_m6/series/**/*.csv text eol=lf
+validation/su2_m6/series/*.csv text eol=lf
+validation/su2_m6/refinement/decision/** -text
+validation/su2_m6/refinement/**/*.csv text eol=lf
+validation/su2_m6/refinement/*.csv text eol=lf
+validation/su2_m6/refinement/mesh.json -text
+validation/su2_m6/tip/decision/** -text
+validation/su2_m6/tip/**/*.csv text eol=lf
+validation/su2_m6/tip/*.csv text eol=lf
+validation/su2_m6/tip-core/decision/** -text
+validation/su2_m6/tip-core/**/*.csv text eol=lf
+validation/su2_m6/tip-core/*.csv text eol=lf
+validation/su2_m6/tip-spacing/*/decision/** -text
+validation/su2_m6/tip-spacing/**/*.csv text eol=lf
+validation/su2_m6/tip-spacing/*.csv text eol=lf
+validation/layer_sizing/*/layers.json text eol=crlf
+validation/layer_sizing/*/wall.csv text eol=lf
+validation/su2_m6/sa/*.csv text eol=lf
+validation/su2_m6/sa/**/*.csv text eol=lf
+scripts/check_m6_wall_patches.py text eol=lf
+scripts/m6_stage_study.py text eol=lf
+scripts/check_m6_sectors.py text eol=lf
+scripts/profile_m6_memory.py text eol=lf

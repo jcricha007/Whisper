@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "case_id": "whisper-001-geometry-check",
+  "geometry": {
+    "uri": "geometry/unit_tetrahedron.stl",
+    "sha256": "cd536311f22843bca081611e7ce2a563af29e97c0749a6967fd326d291077998",
+    "length_unit": "m",
+    "coordinates": {"forward": "+x", "up": "+z"},
+    "watertight_required": true,
+    "boundary_names": ["aircraft"]
+  },
+  "reference": {
+    "area_m2": 1.0,
+    "length_m": 1.0,
+    "span_m": 1.0,
+    "chord_m": 1.0,
+    "moment_center_m": [0.0, 0.0, 0.0]
+  },
+  "atmosphere": {
+    "altitude_m": 0.0,
+    "pressure_pa": 101325.0,
+    "temperature_k": 288.15,
+    "density_kg_m3": 1.225,
+    "dynamic_viscosity_pa_s": 0.000017894
+  },
+  "flow": {
+    "mach": 0.0,
+    "angle_of_attack_deg": 0.0,
+    "sideslip_deg": 0.0,
+    "reynolds_number": 1000000.0
+  },
+  "fidelity": 0,
+  "backend": "geometry",
+  "physics_recipe": "geometry-qualification-v1",
+  "source": "standalone",
+  "metadata": {"purpose": "Whisper 001 smoke test"}
+}

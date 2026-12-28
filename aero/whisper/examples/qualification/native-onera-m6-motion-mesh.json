@@ -1,0 +1,9 @@
+{
+  "runtime": {"root": "/usr/lib/openfoam/openfoam2606"},
+  "mode": "mesh",
+  "surface_level": 4,
+  "wall_treatment": "wall_resolved",
+  "layer_shrinker": "displacement_laplacian",
+  "iterations": 1000,
+  "stage_timeout_seconds": 3600
+}

@@ -1,0 +1,8 @@
+{
+  "runtime": {"mode": "native", "root": "/usr/lib/openfoam/openfoam2606", "version": "2606"},
+  "mode": "solve",
+  "surface_level": 4,
+  "wall_treatment": "wall_resolved",
+  "iterations": 1000,
+  "stage_timeout_seconds": 3600
+}

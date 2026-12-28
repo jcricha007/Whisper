@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+build/
+dist/
+slipstream.local.json
+slipstream.local.log
+whisper-slipstream.log
+*.whisper-cfd
+*.whisper-slipstream
+
+# Keep machine-local studies and historical results outside this source release.
+/aero/whisper/validation/
+/aero/whisper/research/
+/aero/whisper/docs/evidence/
+/aero/whisper/tests/evidence/

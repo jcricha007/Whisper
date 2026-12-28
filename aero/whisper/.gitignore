@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+
+
+# Per-machine engine configuration and logs
+slipstream.local.json
+slipstream.local.log
+whisper-slipstream.log

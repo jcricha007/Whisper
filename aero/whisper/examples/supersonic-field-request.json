@@ -1,0 +1,10 @@
+{
+  "gamma": 1.4,
+  "gas_constant_j_kg_k": 287.058,
+  "reference_pressure_pa": 100000.0,
+  "reference_density_kg_m3": 1.1612055171196534,
+  "upstream": {"minimum_m": [0.7, 0.5], "maximum_m": [1.1, 0.7]},
+  "downstream": {"minimum_m": [0.8, 0.08], "maximum_m": [1.0, 0.12]},
+  "expected_upstream_mach": 2.0,
+  "expected_turn_deg": 10.0
+}

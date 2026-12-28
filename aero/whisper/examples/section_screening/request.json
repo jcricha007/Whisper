@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "airfoil_sha256": "5beb4bcb9f2c2546524b7c7e475d16e4c760da08e924158f20ffc34fa02559df",
+  "alpha_deg": [
+    -4,
+    0,
+    4,
+    8
+  ],
+  "reynolds_number": 1000000,
+  "model_size": "large",
+  "minimum_confidence": 0.95
+}

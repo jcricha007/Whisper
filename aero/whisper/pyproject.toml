@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whisper-cfd"
+version = "0.17.0"
+description = "Standalone, solver-agnostic aerodynamic analysis orchestration"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "LicenseRef-Project-Oxcart"}
+authors = [{name = "Project OXCART"}]
+dependencies = [
+  "pydantic>=2.9,<3",
+  "typer>=0.12,<1",
+]
+
+[project.optional-dependencies]
+slipstream-view = ["PySide6==6.10.2; sys_platform == 'win32'"]
+windows-owned = ["oxcart-owned-process==0.3.1"]
+windows-mesh = ["oxcart-owned-process==0.3.1", "gmsh==4.15.2", "numpy==2.3.5"]
+test = ["pytest>=8,<9", "httpx>=0.28,<0.29"]
+viewer = ["pyvista==0.49.2", "vtk==9.7.2"]
+qualification = ["pyGCS==1.1.1", "numpy>=1.26,<3"]
+slipstream = ["fastapi==0.135.2", "uvicorn==0.42.0", "starlette==1.10.0", "python-multipart==0.0.32", "numpy==2.3.5", "scipy==1.17.0", "trimesh==5.2.0", "meshio==5.3.5", "scikit-image==0.26.0", "fast-simplification==0.2.0"]
+cfd = ["numpy>=1.26,<3", "scipy>=1.11,<2", "matplotlib>=3.8,<4", "PyYAML>=6,<7", "gmsh>=4.13,<5"]
+# AeroSandbox is intentionally optional. Solver adapters discover tools already
+# installed by the user; Whisper 001 does not bundle or vendor any solver.
+tier1-aerosandbox = ["aerosandbox>=4,<5"]
+tier1-neuralfoil = ["neuralfoil==0.3.3"]
+
+[project.scripts]
+whisper = "whisper.cli:app"
+whisper-gui = "whisper.__main__:main"
+whisper-native-gui = "whisper.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["whisper*"]
+exclude = ["whisper._vendor*"]
+
+[tool.setuptools.package-data]
+whisper = ["resources/branding/*.png", "resources/branding/*.json", "_vendor/slipstream/**/*", "resources/*.json"]
+
+[tool.setuptools.exclude-package-data]
+whisper = ["_vendor/**/node_modules/**", "_vendor/**/__pycache__/**", "_vendor/**/frontend/dist/**", "_vendor/**/*.pyc"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests", "examples/surface_replay"]
+addopts = "-q"
+
+

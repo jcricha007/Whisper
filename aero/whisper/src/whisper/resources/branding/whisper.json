@@ -1,0 +1,10 @@
+{
+  "source": "software/skyfall/docs/brand/whisper.png",
+  "source_commit": "ec51e93d9bb3e4acb6c6e3a3331118e6a2f71328",
+  "sha256": "0a67bf876cec4e3fa444301e242d926cdb09a6c912abb63cc7d73f7f0e25927b",
+  "size": [
+    288,
+    200
+  ],
+  "note": "Approved selected lockup from PR486, unchanged. No alternate options or sheet labels."
+}

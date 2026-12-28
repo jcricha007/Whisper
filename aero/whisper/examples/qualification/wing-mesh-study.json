@@ -1,0 +1,9 @@
+{
+  "format": "whisper-wing-mesh-study",
+  "schema_version": "1.0",
+  "runtime": {"root": "/usr/lib/openfoam/openfoam2606"},
+  "surface_levels": [4],
+  "layer_shrinkers": ["medial_axis", "displacement_laplacian"],
+  "wall_treatment": "wall_resolved",
+  "stage_timeout_seconds": 3600
+}
