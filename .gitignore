@@ -17,3 +17,7 @@ whisper-slipstream.log
 /aero/whisper/research/
 /aero/whisper/docs/evidence/
 /aero/whisper/tests/evidence/
+/integration/valinor/bin/
+/integration/valinor/obj/
+*.valinor
+*.skyfall

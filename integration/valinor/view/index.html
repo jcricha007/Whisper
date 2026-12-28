@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>WHISPER case review</title>
+<link rel="stylesheet" href="case.css">
+<script defer src="case.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 54 28" width="42" height="26" aria-hidden="true">
+      <path d="M1 4C15 4 18 0 28 2S44 5 53 5M1 12C16 12 14 6 28 9S43 12 53 12M1 20C16 20 14 25 28 22S43 19 53 19" fill="none" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    WHISPER <span>Read-only</span>
+  </header>
+  <h1 id="title">Case review</h1>
+  <p id="notice" role="status">Open a saved WHISPER session summary to review its settings.</p>
+  <article hidden>
+    <section><h2>Flow settings</h2><dl class="flow" id="conditions"></dl></section>
+    <section><h2>Embedded inputs</h2><dl id="inputs"></dl></section>
+    <section><h2>External files</h2><p id="links"></p></section>
+    <footer><span id="size"></span><code id="digest"></code></footer>
+  </article>
+</main>
+</body>
+</html>

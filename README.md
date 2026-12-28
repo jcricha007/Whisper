@@ -31,6 +31,10 @@ Start in **Airframe home**. Link a local STEP file or reopen a saved `.whisper-c
 
 Existing solver installations, WSL cases, machine settings and personal projects stay where they are. Review the mesh, convergence and validation evidence for each case before using the results.
 
+## Move a saved case
+
+Choose **Project → SKYFALL and VALINOR copies** to recover a saved WHISPER workspace or transfer a session to a new project file. Ordinary sessions and SKYFALL import work without the optional VALINOR build. See the [project transfer guide](integration/valinor/README.md) and [SKYFALL parity audit](docs/SKYFALL_PARITY.md).
+
 ## Run local checks
 
 Install the test extras in the environment above. The Slipstream integration tests import Trimesh even on Windows.
@@ -43,9 +47,11 @@ $python = ".\.venv\Scripts\python.exe"
 
 The full suite also includes tests that read historical solver captures. Those tests require the original private evidence directories. Some tests open temporary windows. Platform-specific checks and live campaigns need their named tools or data.
 
+The [NACA 0012 lift check](docs/NACA0012_LIFT_CHECK.md) compares an independent inviscid solution on WHISPER meshes against wind-tunnel measurements. Run it separately from the application tests.
+
 ## Source and boundaries
 
-The application was extracted on December 27, 2026 from Project OXCART at `24c815a6`. The desktop, CLI, worker code, Slipstream assets and Windows process manager match that source. This repository has its own history. Changes do not sync between the two projects.
+The application was extracted on December 27, 2026 from Project OXCART at `24c815a6`. The original desktop, CLI, worker code, Slipstream assets and Windows process manager matched that source at import. This repository has its own history. Changes do not sync between the two projects.
 
 | Component | Git tree at extraction |
 | --- | --- |
