@@ -1,8 +1,8 @@
 from dataclasses import asdict
-from test_cfd_study_setup import root, ui
 
 import pytest
 
+from test_cfd_study_setup import root, ui
 from whisper.workbench.mesh_presets import NAMES, presets, matching_preset
 
 
@@ -32,6 +32,10 @@ def test_standalone_presets_edit_save_restore(ui, tmp_path):
         capture_session, read_session, restore_session, validate_session, write_session,
     )
 
+    # The fixture constructs the widget directly. Mirror the desktop launcher's
+    # switch to the 3D workbench before editing its mesh settings.
+    ui.dimension.set("3D")
+    ui._refresh_tabs()
     assert ui.dimension.get() == "3D"
     frame = ui.mesh3d_frame
     frame.source.set("")
