@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NuGetAudit>false</NuGetAudit>
+    <AssemblyName>WhisperBridge</AssemblyName>
+    <ValinorRoot Condition="'$(ValinorRoot)' == ''">$(WHISPER_VALINOR_ROOT)</ValinorRoot>
+    <ProjectsDll>$(ValinorRoot)/src/Valinor.Projects/bin/Release/net10.0-windows/Valinor.Projects.dll</ProjectsDll>
+  </PropertyGroup>
+  <Target Name="CheckProjects" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(ProjectsDll)')" Text="Set ValinorRoot to a checkout with Valinor.Projects built in Release mode." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="Valinor.Projects" HintPath="$(ProjectsDll)" />
+    <Compile Include="$(ValinorRoot)/contracts/v1/NoteProtocol.cs" Link="HostProtocol.cs" />
+  </ItemGroup>
+</Project>

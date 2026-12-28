@@ -2077,14 +2077,15 @@ def main() -> int:
     root.geometry(f"{min(1440, root.winfo_screenwidth()-40)}x{min(920, root.winfo_screenheight()-80)}")
     root.minsize(1050, 700)
     workbench.notebook.select(workbench.home_frame)
-    menu = tk.Menu(root)
-    tools = tk.Menu(menu, tearoff=False)
+    menu = tk.Menu(root, tearoff=False)
+
     def native_runs():
         from whisper.gui import WhisperGUI
         window = tk.Toplevel(root)
         WhisperGUI(window)
-    tools.add_command(label="Native case + quality gates…", command=native_runs)
-    menu.add_cascade(label="Analysis", menu=tools)
+
+    from .exchange_ui import install
+    install(workbench, menu, native_runs)
     root.configure(menu=menu)
     workbench.status.set("Ready — native Gmsh meshing and SU2 analysis. Numerical/physical validation must be established separately.")
     root.mainloop()

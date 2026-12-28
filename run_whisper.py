@@ -59,6 +59,9 @@ def main():
     sys.path[:0] = paths
     previous = os.environ.get("PYTHONPATH")
     os.environ["PYTHONPATH"] = os.pathsep.join(paths + ([previous] if previous else []))
+    if sys.argv[1:2] == ["--valinor"]:
+        from whisper.portable import main as transfer
+        return transfer(sys.argv[2:])
     if sys.argv[1:] == ["--check"]:
         try:
             return check()
@@ -66,7 +69,8 @@ def main():
             print(f"WHISPER setup check failed: {exc}", file=sys.stderr)
             return 1
     if sys.argv[1:] in (["--help"], ["-h"]):
-        print("Usage: python run_whisper.py [--check | --version | --help]")
+        print("Usage: python run_whisper.py [--check | --version | --help | --valinor COMMAND]")
+        print("Use --valinor --help for SKYFALL import and portable project copies.")
         print("No arguments opens the desktop. Use python -m whisper.cli --help for CLI tools.")
         return 0
     from whisper.__main__ import main as launch
