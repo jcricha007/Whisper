@@ -16,7 +16,7 @@ $python = ".\.venv\Scripts\python.exe"
 
 ## Set up the optional helper
 
-Use a separate trusted checkout of VALINOR with the portable project library. The M6 library and protocol used for development match the pending M6 branch as of December 27. The baseline VALINOR main at `8b094740` lacks this project library. The host and its binaries are supplied separately.
+Use a separate trusted checkout of VALINOR with the M6 portable project library. The project library, v1 protocol and review component tested here match VALINOR `main` as of December 27, 2026. The host and its binaries are supplied separately.
 
 Build the host project library in its own checkout first. Use Windows x64 and the .NET 10 SDK. From the WHISPER root, adjust the first path to your checkout.
 
