@@ -205,7 +205,7 @@ def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("workspace", type=Path, help="Directory containing the sealed recovery definition")
     cli.add_argument("--name", default="m6-level5")
-    cli.add_argument("--distribution", default="Ubuntu-24.04")
+    cli.add_argument("--distribution", default="Ubuntu")
     cli.add_argument("--setup", action="store_true", help="Create a private Linux venv and install WHISPER")
     cli.add_argument("--meshes", type=int, default=0, choices=range(5))
     experiments = cli.add_mutually_exclusive_group()
@@ -238,8 +238,8 @@ def main(argv=None):
         if any(c.isspace() for c in str(base)):
             raise ValueError("The OpenCFD working path cannot contain spaces.")
         native = args.setup or args.meshes or args.operations or any(limits)
-        if native and not Path("/usr/lib/openfoam/openfoam2606/etc/bashrc").is_file():
-            raise ValueError("Install OpenCFD 2606 in the selected Ubuntu distribution first.")
+        if native and not Path("/opt/OpenFOAM/OpenFOAM-v2612/etc/bashrc").is_file():
+            raise ValueError("Install OpenCFD 2612 in the selected Ubuntu distribution first.")
         python = environment(base, Path(__file__).resolve().parents[1], args.setup)
         if Path(sys.prefix) != python.parents[1]:
             env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")

@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [switch]$SetupSlipstream,
-    [string]$Distribution = 'Ubuntu-24.04'
+    [string]$Distribution = 'Ubuntu'
 )
 & {
     $ErrorActionPreference = 'Stop'
@@ -24,7 +24,7 @@ param(
     $configPath = Join-Path $whisperRoot 'slipstream.local.json'
     if ($SetupSlipstream) {
         if (-not (Get-Command wsl.exe -ErrorAction SilentlyContinue)) {
-            throw 'Install WSL first: wsl --install -d Ubuntu-24.04. Restart if Windows requests it, complete Ubuntu account setup, then rerun this command.'
+            throw 'Install WSL first: wsl --install -d Ubuntu. Restart if Windows requests it, complete Ubuntu account setup, then rerun this command.'
         }
         $linuxHome = & wsl.exe --distribution $Distribution --exec printenv HOME
         if ($LASTEXITCODE -ne 0) { throw "WSL distribution unavailable. Run: wsl --install -d $Distribution. Complete Ubuntu account setup, then rerun this script." }
@@ -38,7 +38,7 @@ param(
         if ($LASTEXITCODE -ne 0) { throw 'WSL engine setup failed. Inspect the output above.' }
         $config = @{
             schema_version = '1.0'
-            runtime = @{ mode = 'wsl'; root = '/usr/lib/openfoam/openfoam2606'; version = '2606'; distribution = $Distribution }
+            runtime = @{ mode = 'wsl'; root = '/opt/OpenFOAM/OpenFOAM-v2612'; version = '2612'; distribution = $Distribution }
             workspace = $workspace
             python = "$workspace/.venv/bin/python"
             port = 8765

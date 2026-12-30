@@ -179,7 +179,7 @@ def test_native_comparison_and_stop_conditions(tmp_path, monkeypatch, condition)
         assert cmd[4].endswith('exec -- "${_whisper_argv[@]:1}"')
         assert kwargs["timeout_seconds"] == (15 if not calls else 30)
         calls.append(cmd[cmd.index("whisper-wall-check") + 2:])
-        text = "OPENFOAM=2606 www.openfoam.com\n"
+        text = "OPENFOAM=2612 www.openfoam.com\n"
         if len(calls) == 2:
             text += ("cells: 1260\nMin volume = 1e-16. Max volume = 1e-13. Total volume = 1e-11.\n"
                      "Mesh non-orthogonality Max: 1 average: 0.2\nMax skewness = 1.1 OK.\n")
@@ -340,7 +340,7 @@ def test_joined_import_uses_separate_budget_and_never_runs_flow(tmp_path, monkey
 
     def process(**kwargs):
         calls.append((kwargs["command"][-2:], kwargs["timeout_seconds"]))
-        kwargs["stdout_path"].write_text("OPENFOAM=2606 www.openfoam.com\nEnd\n")
+        kwargs["stdout_path"].write_text("OPENFOAM=2612 www.openfoam.com\nEnd\n")
         return SimpleNamespace(status=SimpleNamespace(value="completed"), return_code=0)
 
     monkeypatch.setattr(execution, "run_process", process)

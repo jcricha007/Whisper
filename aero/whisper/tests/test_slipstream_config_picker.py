@@ -19,7 +19,7 @@ def test_non_file_config_points_to_browse(tmp_path, monkeypatch, selection):
 def test_settings_reads_an_existing_config_with_bom(tmp_path):
     path = tmp_path / 'engine config.json'
     expected = SlipstreamConfig(
-        runtime={'mode': 'wsl', 'root': '/opt/openfoam2606'},
+        runtime={'mode': 'wsl', 'root': '/opt/OpenFOAM/OpenFOAM-v2612'},
         workspace='/home/test/slipstream',
         python='/home/test/slipstream/.venv/bin/python',
     )
@@ -36,4 +36,4 @@ def test_settings_points_to_embedded_setup_and_matching_runtime():
     assert "Start-Whisper.ps1 -SetupSlipstream" in _SETTINGS_GUIDANCE
     assert "Analyze → OpenFOAM → Settings & evidence" in guide
     assert "Host and Linux engine versions differ" in guide
-    assert "-SetupSlipstream -Distribution Ubuntu-24.04" in guide
+    assert "-SetupSlipstream -Distribution Ubuntu" in guide

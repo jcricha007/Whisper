@@ -6,8 +6,8 @@ from whisper.models import StrictModel
 class FoamRuntime(StrictModel):
     mode: Literal['native','wsl'] = 'native'
     root: str = Field(min_length=1)
-    version: Literal['2606'] = '2606'
-    distribution: str = Field(default='Ubuntu-24.04',pattern=r'^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$')
+    version: Literal['2606','2612'] = '2612'  # 2606 is read-only for historical records
+    distribution: str = Field(default='Ubuntu',pattern=r'^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$')
     @model_validator(mode='after')
     def absolute(self):
         if not self.root.startswith('/') or any(c.isspace() for c in self.root) or '\x00' in self.root:

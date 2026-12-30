@@ -265,7 +265,7 @@ def main(argv=None):
     group.add_argument("--both-wings", dest="skin", action="store_const", const="both_wings")
     parser.add_argument("--guest", action="store_true", help="Read only the Linux snapshot")
     parser.add_argument("--recorded", action="store_true", help="Replay the two retained snapshots offline")
-    parser.add_argument("--distribution", default="Ubuntu-24.04")
+    parser.add_argument("--distribution", default="Ubuntu")
     args = parser.parse_args(argv)
     if args.guest:
         if args.recorded or args.box_report or args.wall_function or args.leading_edge or args.skin:

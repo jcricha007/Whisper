@@ -1,4 +1,4 @@
-"""Verify the recorded Gmsh controls and optionally check them in OpenCFD 2606."""
+"""Verify the recorded Gmsh controls and optionally check them in OpenCFD 2612."""
 import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -196,7 +196,7 @@ def acquire(case, runtime, expected, raw):
         text = log.read_text(errors="replace") if log.is_file() else ""
         status = outcome.status.value
         if status == "completed" and outcome.return_code == 0:
-            if ("OPENFOAM=2606" in text and "www.openfoam.com" in text
+            if ("OPENFOAM=2612" in text and "www.openfoam.com" in text
                     and re.search(r"^End\s*$", text, re.M)):
                 continue
             status = "incomplete_log"
@@ -360,7 +360,7 @@ def main(argv=None):
     wing.add_argument("--orientation", action="store_true", help="Retain Gmsh orientation on six coarse controls")
     wing.add_argument("--strips", action="store_true", help="Compare the six pinned M6 strip controls")
     wing.add_argument("--tiles", action="store_true", help="Compare six pinned four-tile controls")
-    cli.add_argument("--distribution", default="Ubuntu-24.04")
+    cli.add_argument("--distribution", default="Ubuntu")
     args = cli.parse_args(argv)
     folder = args.folder.resolve()
     if args.tiles:

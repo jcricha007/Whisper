@@ -11,7 +11,7 @@ import pytest
 
 def test_real_slipstream_surface_fields_reuse_and_archive(tmp_path):
     runtime=os.environ.get('WHISPER_NATIVE_OPENFOAM')
-    if not runtime or os.name=='nt':pytest.skip('Set WHISPER_NATIVE_OPENFOAM to a Linux OpenCFD v2606 root (run inside WSL on Windows).')
+    if not runtime or os.name=='nt':pytest.skip('Set WHISPER_NATIVE_OPENFOAM to a Linux OpenCFD v2612 root (run inside WSL on Windows).')
     pytest.importorskip('trimesh')
     # A separate process keeps the stock backend singleton out of other tests.
     script=Path(__file__).parents[1]/'examples/native_slipstream_smoke.py'

@@ -42,7 +42,7 @@ def test_bash_keeps_setup_and_tool_arguments_separate(tmp_path):
     data = case / "input file.msh"
     data.write_bytes(b"data-only\n")
     setup = root / "etc/bashrc"
-    setup.write_text('[[ "$#" == 0 ]] || return 19\nexport WHISPER_SETUP_OK=yes\nset -- changed\n')
+    setup.write_text('[[ "$#" == 0 ]] || return 19\nexport WM_PROJECT_VERSION=v2612 WM_PROJECT_DIR="${_whisper_argv[0]}"\nexport WHISPER_SETUP_OK=yes\nset -- changed\n')
     tool = Path(sys.executable).resolve()
     code = ("import json, os, sys; from pathlib import Path; "
             "print(json.dumps([os.environ['WHISPER_SETUP_OK'], sys.argv[1:], Path.cwd().name]))")

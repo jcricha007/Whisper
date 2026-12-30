@@ -3,7 +3,7 @@ param(
     [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{40}$')][string]$ExpectedHead,
     [Parameter(Mandatory=$true)][string]$PythonExe,
     [string]$Distribution = '',
-    [string]$OpenFoamRoot = '/usr/lib/openfoam/openfoam2606',
+    [string]$OpenFoamRoot = '/opt/OpenFOAM/OpenFOAM-v2612',
     [ValidatePattern('^[456](,[456]){0,2}$')][string]$SurfaceLevels = '4',
     [ValidateRange(1,6)][int]$MaxCases = 1,
     [string]$LinuxStudy = '',

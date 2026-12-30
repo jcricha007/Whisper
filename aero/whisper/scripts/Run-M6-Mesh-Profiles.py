@@ -19,7 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('sources', type=Path, help='Offline mirror of pinned STEP/reference assets.')
     parser.add_argument('output', type=Path)
-    parser.add_argument('--runtime', default='/usr/lib/openfoam/openfoam2606')
+    parser.add_argument('--runtime', default='/opt/OpenFOAM/OpenFOAM-v2612')
     args = parser.parse_args()
     if args.output.resolve().is_relative_to(args.sources.resolve()):
         parser.error('Output must be outside the read-only source mirror.')

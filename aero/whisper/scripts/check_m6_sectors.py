@@ -194,7 +194,7 @@ def main(argv=None):
     group.add_argument("--leading-edge", action="store_true", help="Use both modeled leading-edge bands")
     group.add_argument("--main-skin", dest="skin", action="store_const", const="main_skin")
     group.add_argument("--both-wings", dest="skin", action="store_const", const="both_wings")
-    cli.add_argument("--distribution", default="Ubuntu-24.04")
+    cli.add_argument("--distribution", default="Ubuntu")
     args = cli.parse_args(argv)
     folder = args.folder.resolve()
     cases = (skin_case(folder, args.skin) if args.skin else

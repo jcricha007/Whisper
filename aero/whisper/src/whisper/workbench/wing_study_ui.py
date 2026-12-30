@@ -30,7 +30,7 @@ class WingStudyPane(VerifyPage):
         self.report = None
         self.readonly = False
         from .workspace_paths import path_field
-        self.runtime = path_field(getattr(owner, "host", None), "opencfd", self, "/usr/lib/openfoam/openfoam2606")
+        self.runtime = path_field(getattr(owner, "host", None), "opencfd", self, "/opt/OpenFOAM/OpenFOAM-v2612")
         self.levels = tk.StringVar(master=self, value="4")
         self.shrinkers = tk.StringVar(master=self, value="both")
         self.treatment = tk.StringVar(master=self, value="wall_resolved")

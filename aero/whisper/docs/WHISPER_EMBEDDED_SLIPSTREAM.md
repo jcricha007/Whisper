@@ -58,7 +58,7 @@ Windows and Ubuntu 24.04 on WSL2, with the Linux account initialized. From the
 matching Oxcart repository root, run:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\aero\whisper\scripts\Start-Whisper.ps1 -SetupSlipstream -Distribution Ubuntu-24.04
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\aero\whisper\scripts\Start-Whisper.ps1 -SetupSlipstream -Distribution Ubuntu
 ```
 
 This installs the checkout's WHISPER in the Windows environment and runs its

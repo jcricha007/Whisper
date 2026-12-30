@@ -9,7 +9,7 @@ whisper_mode=${5:-solve}
 whisper_shrinker=${6:-medial_axis}
 whisper_level=${7:-4}
 if [[ ! -f "$whisper_foam/etc/bashrc" ]]; then
-    echo "OpenCFD v2606 is missing at $whisper_foam. Run the existing setup-slipstream-wsl.sh recipe first." >&2
+    echo "OpenCFD v2612 is missing at $whisper_foam. Run the existing setup-slipstream-wsl.sh recipe first." >&2
     exit 2
 fi
 whisper_work=$(mktemp -d "$HOME/whisper-w027-XXXXXXXX")

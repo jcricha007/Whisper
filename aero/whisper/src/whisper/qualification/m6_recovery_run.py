@@ -21,7 +21,7 @@ DEFINITION = "whisper-m6-recovery-inputs-v1"
 
 
 def baseline():
-    return WingPlan(runtime={"root": "/usr/lib/openfoam/openfoam2606"}, mode="mesh",
+    return WingPlan(runtime={"root": "/opt/OpenFOAM/OpenFOAM-v2612"}, mode="mesh",
                     layer_shrinker="displacement_laplacian", surface_level=5)
 
 
@@ -200,7 +200,7 @@ def review(root):
 
 def native_only(root):
     if not sys.platform.startswith("linux") or os.name != "posix":
-        raise ValueError("Run native acquisition in Linux or Ubuntu/WSL with OpenCFD 2606.")
+        raise ValueError("Run native acquisition in Linux or Ubuntu/WSL with OpenCFD 2612.")
     if any(c.isspace() for c in str(Path(root).absolute())):
         raise ValueError("Choose a native campaign path without whitespace.")
 

@@ -210,7 +210,7 @@ def simulated(tmp_path, monkeypatch):
 
     def process(command, stdout_path, **kw):
         calls.append(command)
-        stdout_path.write_bytes(b"OPENFOAM=2606 www.openfoam.com\nEnd\n")
+        stdout_path.write_bytes(b"OPENFOAM=2612 www.openfoam.com\nEnd\n")
         return SimpleNamespace(status=SimpleNamespace(value="completed"), return_code=0)
 
     monkeypatch.setattr(study, "probe", lambda _: runtime)
