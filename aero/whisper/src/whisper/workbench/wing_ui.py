@@ -22,7 +22,7 @@ class WingPane(VerifyPage):
         self.report = None
         self.path = None
         from .workspace_paths import path_field
-        self.runtime = path_field(getattr(owner, "host", None), "opencfd", self, "/usr/lib/openfoam/openfoam2606")
+        self.runtime = path_field(getattr(owner, "host", None), "opencfd", self, "/opt/OpenFOAM/OpenFOAM-v2612")
         self.mode = tk.StringVar(master=self, value="mesh")
         self.treatment = tk.StringVar(master=self, value="wall_resolved")
         self.budget = tk.StringVar(master=self, value="1000")
@@ -30,7 +30,7 @@ class WingPane(VerifyPage):
         self.level = tk.StringVar(master=self, value="4")
         setup = self.group("ONERA M6 · native layers and transonic Cp", 0, span=2)
         field(setup, "OpenCFD root", self.runtime)
-        note(setup, "Sharp trailing edge, OpenCFD v2606 and SST. Review layer coverage and all seven Cp stations.")
+        note(setup, "Sharp trailing edge, OpenCFD v2612 and SST. Review layer coverage and all seven Cp stations.")
         if os.name == "nt":
             note(setup, "Run the validation script in WSL, then open the saved campaign here.")
         run = self.group("Campaign setup", 1)

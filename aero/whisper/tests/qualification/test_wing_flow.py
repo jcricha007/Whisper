@@ -38,7 +38,7 @@ def native_fixture(tmp_path, monkeypatch, sources):
     """Use real native replay/history parsers, fake mesh field extraction/processes."""
     root = tmp_path / "mesh"
     root.mkdir()
-    plan = native_wing.WingPlan(runtime={"root": "/opt/openfoam2606"})
+    plan = native_wing.WingPlan(runtime={"root": "/opt/OpenFOAM/OpenFOAM-v2612"})
     write_json(root / "plan.json", plan.model_dump(mode="json"))
     runtime = {
         "runtime": plan.runtime.model_dump(mode="json"),
@@ -73,7 +73,7 @@ def native_fixture(tmp_path, monkeypatch, sources):
     write_json(root / "mesh-identity.json", native_wing._mesh_identity(case))
     (case / "layer-coverage.txt").write_text("1.0")
     stages = []
-    header = "OPENFOAM=2606 www.openfoam.com\n"
+    header = "OPENFOAM=2612 www.openfoam.com\n"
     for name, args in [
         ("geometry", []),
         ("blockMesh", ["blockMesh"]),
@@ -443,7 +443,7 @@ def test_cancel_overlap_source_corruption_and_snapshot_case_export(
     assert not native_fixture.calls
     study = tmp_path / "study"
     plan = wing_study.WingStudyPlan(
-        runtime={"root": "/opt/openfoam2606"}, layer_shrinkers=["medial_axis"]
+        runtime={"root": "/opt/OpenFOAM/OpenFOAM-v2612"}, layer_shrinkers=["medial_axis"]
     )
     wing_study.prepare_wing_study(plan, study)
     name = next(iter(plan.cases()))

@@ -72,8 +72,8 @@ def probe_runtime():
         result = subprocess.run([executable, '-help'], capture_output=True, text=True, timeout=20)
         help_text = result.stdout + result.stderr
         version = re.search(r'Using:\s+OpenFOAM[^\n]*\((\d{4})\)', help_text)
-        if result.returncode or not version or version[1] not in ('1912', '2606') or 'www.openfoam.com' not in help_text:
-            raise ValueError('Mesh-only runtime requires OpenCFD v1912 or v2606; solver admission is separate.')
+        if result.returncode or not version or version[1] != '2612' or 'www.openfoam.com' not in help_text:
+            raise ValueError('Mesh-only runtime requires OpenCFD v2612; solver admission is separate.')
         identity[tool] = {'path': executable, 'sha256': _sha(executable), 'version': version[1], 'help': help_text}
     if len({x['version'] for x in identity.values()}) != 1:
         raise ValueError('Meshing utilities come from different OpenCFD versions.')

@@ -83,13 +83,13 @@ class SlipstreamFrame(ttk.Frame):
 
     def new_config(self):
         from tkinter.simpledialog import askstring
-        root=askstring('OpenCFD installation','Linux installation root',initialvalue='/usr/lib/openfoam/openfoam2606',parent=self)
+        root=askstring('OpenCFD installation','Linux installation root',initialvalue='/opt/OpenFOAM/OpenFOAM-v2612',parent=self)
         if not root:return
         workspace=askstring('Workspace','Absolute Linux workspace (without spaces)',initialvalue='/home/'+os.environ.get('USERNAME','user')+'/whisper-slipstream',parent=self)
         if not workspace:return
         python=askstring('Engine Python','Linux Python with whisper-cfd[slipstream]',initialvalue=workspace+'/.venv/bin/python' if os.name=='nt' else sys.executable,parent=self)
         if not python:return
-        distribution=askstring('WSL distribution','Installed WSL distribution name',initialvalue='Ubuntu-24.04',parent=self) if os.name=='nt' else 'Ubuntu-24.04'
+        distribution=askstring('WSL distribution','Installed WSL distribution name',initialvalue='Ubuntu',parent=self) if os.name=='nt' else 'Ubuntu'
         if not distribution:return
         destination=filedialog.asksaveasfilename(parent=self,defaultextension='.json',title='Save engine configuration')
         if destination:

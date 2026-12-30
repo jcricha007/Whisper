@@ -13,15 +13,13 @@ import subprocess
 import time
 from pathlib import Path
 from .models import FoamRuntime
+from . import foam_runtime
 from .wsl_status import output, wsl_problem
 
 TOOLS=('surfaceFeatureExtract','blockMesh','snappyHexMesh','checkMesh','decomposePar','reconstructParMesh','reconstructPar','simpleFoam','rhoSimpleFoam','rhoCentralFoam','topoSet','postProcess','foamToVTK','gmshToFoam','fluent3DMeshToFoam','foamFormatConvert','transformPoints','surfaceMeshExtract','mpirun')
 # The sourced setup can consume file arguments as shell input. Keep the
 # caller's complete argument vector private until the environment is ready.
-FOAM_SETUP = (
-    'readonly -a _whisper_argv=("$@"); set --; '
-    'source "${_whisper_argv[0]}/etc/bashrc" >/dev/null || exit 71; '
-)
+FOAM_SETUP = foam_runtime.SETUP
 FOAM_EXEC = FOAM_SETUP + 'exec -- "${_whisper_argv[@]:1}"'
 
 _PROBE=FOAM_SETUP + r'''
@@ -29,6 +27,9 @@ printf 'VERSION=%s\nROOT=%s\n' "$WM_PROJECT_VERSION" "$WM_PROJECT_DIR"
 sha256sum "$WM_PROJECT_DIR/etc/bashrc" || exit 72
 for tool in surfaceFeatureExtract blockMesh snappyHexMesh checkMesh decomposePar reconstructParMesh reconstructPar simpleFoam rhoSimpleFoam rhoCentralFoam topoSet postProcess foamToVTK gmshToFoam fluent3DMeshToFoam foamFormatConvert transformPoints surfaceMeshExtract mpirun; do
  p=$(command -v "$tool") || exit 73
+ if [[ "$tool" != mpirun ]]; then
+   [[ "$(realpath "$p")" == "$(realpath "$WM_PROJECT_DIR")/"* ]] || exit 74
+ fi
  sha256sum "$p" || exit 74
 done
 for lib in libOpenFOAM.so libfiniteVolume.so libmeshTools.so libincompressibleTurbulenceModels.so; do
@@ -58,6 +59,8 @@ def linux_path(runtime: FoamRuntime, path: Path) -> str:
 
 def probe(runtime: FoamRuntime) -> dict:
     """Probe identities/help only. No case or numerical tool execution."""
+    if runtime.version != foam_runtime.VERSION:
+        raise ValueError("Historical OpenCFD configuration. Select v2612 before executing a new case.")
     command=_prefix(runtime)+['bash','--noprofile','--norc','-c',_PROBE,'whisper-probe',runtime.root]
     try:
         result=subprocess.run(command,capture_output=True,timeout=30,check=False)
@@ -69,10 +72,10 @@ def probe(runtime: FoamRuntime) -> dict:
         if problem:
             raise ValueError(problem)
     if result.returncode or not re.search(r'^VERSION=v?'+runtime.version+r'$',text,re.M) or 'www.openfoam.com' not in text:
-        raise ValueError('Require OpenCFD v2606 and all admitted tools/libraries. Probe output: '+(text+stderr)[-4000:])
+        raise ValueError('Require OpenCFD v2612 and all admitted tools/libraries. Probe output: '+(text+stderr)[-4000:])
     identities={m.group(2):m.group(1) for m in re.finditer(r'^([0-9a-f]{64})\s+(.+)$',text,re.M)}
     if len(identities)!=len(TOOLS)+5: raise ValueError('Incomplete runtime identity capture.')
     return {'format':'whisper-openfoam-runtime','schema_version':'1.0','runtime':runtime.model_dump(mode='json'),
             'identities':identities,'probe_stdout':text,'probe_stderr':stderr,
-            'execution_enabled':True,'physical_validation':'not_assessed',
+            'profile':foam_runtime.PROFILE, 'execution_enabled':True,'physical_validation':'not_assessed',
             'scope':'Pinned Slipstream native OpenCFD workflow; each physics model remains separately unqualified'}

@@ -3,8 +3,8 @@ param(
     [Parameter(Mandatory = $true)][string]$ExpectedHead,
     [Parameter(Mandatory = $true)][string]$PythonExe,
     [string]$RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path,
-    [string]$Distribution = 'Ubuntu-24.04',
-    [string]$OpenFoamRoot = '/usr/lib/openfoam/openfoam2606'
+    [string]$Distribution = 'Ubuntu',
+    [string]$OpenFoamRoot = '/opt/OpenFOAM/OpenFOAM-v2612'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -92,7 +92,7 @@ $probeCode = @'
 import json,sys
 from whisper.slipstream.models import FoamRuntime
 from whisper.slipstream.runtime import probe
-runtime=FoamRuntime(mode='wsl',distribution=sys.argv[1],root=sys.argv[2],version='2606')
+runtime=FoamRuntime(mode='wsl',distribution=sys.argv[1],root=sys.argv[2],version='2612')
 report=probe(runtime)
 print(json.dumps({'format':report['format'],'runtime':report['runtime'],'identities':len(report['identities'])},sort_keys=True))
 '@

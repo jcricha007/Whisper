@@ -422,7 +422,7 @@ def inspect_wing(root):
         if stage["status"] == "completed" and stage["name"] != "geometry":
             log = (root / "case" / ("log." + stage["name"])).read_text(errors="replace")
             if (
-                "OPENFOAM=2606" not in log
+                "OPENFOAM=2612" not in log
                 or "www.openfoam.com" not in log
                 or not re.search(r"^End\s*$", log, re.MULTILINE)
             ):

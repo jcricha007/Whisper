@@ -172,7 +172,7 @@ def test_orientation_comparison_requires_positive_volume_evidence(tmp_path, monk
 
     def process(**kw):
         calls.append(kw["command"])
-        text = "OPENFOAM=2606 www.openfoam.com\n"
+        text = "OPENFOAM=2612 www.openfoam.com\n"
         if len(calls) == 2:
             text += "cells: 1044\n"
             if condition != "missing":

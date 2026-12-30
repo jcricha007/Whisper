@@ -10,7 +10,7 @@ from whisper.slipstream.models import FoamRuntime, SlipstreamConfig
 from whisper.slipstream.wsl_status import wsl_problem
 
 
-WSL = FoamRuntime(mode="wsl", root="/usr/lib/openfoam/openfoam2606")
+WSL = FoamRuntime(mode="wsl", root="/opt/OpenFOAM/OpenFOAM-v2612")
 DENIED = "Access is denied.\r\nError code: Wsl/E_ACCESSDENIED\r\n"
 
 
@@ -23,7 +23,7 @@ def test_session_denial_is_readable_and_does_not_report_missing_foam(monkeypatch
     for call in (lambda: runtime.probe(WSL), lambda: runtime.linux_path(WSL, Path.cwd())):
         with pytest.raises(ValueError, match="Wsl/E_ACCESSDENIED") as caught:
             call()
-        assert "Ubuntu-24.04" in str(caught.value) and "\0" not in str(caught.value)
+        assert "Ubuntu" in str(caught.value) and "\0" not in str(caught.value)
 
 
 def test_missing_distro_and_unrelated_permission_failure(monkeypatch):
@@ -57,7 +57,7 @@ def test_valid_path_and_runtime_preserve_tool_identities(monkeypatch):
     def success(cmd, **kwargs):
         if "wslpath" in cmd:
             return subprocess.CompletedProcess(cmd, 0, b"/mnt/c/wing\n", b"")
-        body = ["VERSION=v2606", "www.openfoam.com"]
+        body = ["VERSION=v2612", "www.openfoam.com"]
         body.extend("a" * 64 + f"  /lib/{i}" for i in range(len(runtime.TOOLS) + 5))
         return subprocess.CompletedProcess(cmd, 0, "\n".join(body).encode(), b"ok\n")
 
@@ -66,3 +66,10 @@ def test_valid_path_and_runtime_preserve_tool_identities(monkeypatch):
     result = runtime.probe(WSL)
     assert result["execution_enabled"] and result["probe_stderr"] == "ok\n"
     assert len(result["identities"]) == len(runtime.TOOLS) + 5
+
+
+def test_v2606_configuration_is_readable_but_cannot_launch(monkeypatch):
+    old = WSL.model_copy(update={"version": "2606"})
+    monkeypatch.setattr(subprocess, "run", lambda *_a, **_kw: pytest.fail("legacy runtime launched"))
+    with pytest.raises(ValueError, match="Historical"):
+        runtime.probe(old)

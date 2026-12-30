@@ -189,11 +189,11 @@ def main(argv=None):
     if os.name == "nt":
         if MEM["windows"]()["available"] < 11 * 2**30:
             raise ValueError("Insufficient Windows memory for box controls and host reserve.")
-        prefix = ["wsl.exe", "--distribution", "Ubuntu-24.04", "--exec"]
+        prefix = ["wsl.exe", "--distribution", "Ubuntu", "--exec"]
         paths = [LAUNCH["_mapped"](prefix, p) for p in (script, output)]
         return subprocess.run([*prefix, "python3", "-I", *paths, "--native-boxes"]).returncode
     if sys.platform != "linux":
-        parser.error("Use Linux or Windows with Ubuntu-24.04.")
+        parser.error("Use Linux or Windows with Ubuntu.")
     base = Path.home() / "whisper-recovery/m6-level5"
     source = base / "source"
     if LAUNCH["_fingerprint"](source) != PINS["source_sha256"]:

@@ -53,7 +53,7 @@ class LayerGenerateWindow(tk.Toplevel):
         self.start = ttk.Button(buttons, text='Generate layer mesh', command=self._start)
         self.start.pack(side='left')
         ttk.Button(buttons, text='Cancel', command=self.cancelled.set).pack(side='left', padx=8)
-        self.status = tk.StringVar(value='Start WHISPER from a configured OpenCFD v1912/v2606 environment.')
+        self.status = tk.StringVar(value='Start WHISPER from a configured OpenCFD v2612 environment.')
         ttk.Label(frame, textvariable=self.status, wraplength=760).pack(fill='x')
         self.details = ScrolledText(frame, wrap='word', height=20)
         self.details.pack(fill='both', expand=True, pady=8)

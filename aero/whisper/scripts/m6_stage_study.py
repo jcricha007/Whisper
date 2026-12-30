@@ -334,7 +334,7 @@ def _review(path, name, expected):
             result = dict(status="failed", stopped_at=stage, outcome=step)
             continue
         text = local(case, "log." + stage).read_text(errors="replace")
-        if "OPENFOAM=2606" not in text or "www.openfoam.com" not in text or not re.search(r"^End\s*$", text, re.M):
+        if "OPENFOAM=2612" not in text or "www.openfoam.com" not in text or not re.search(r"^End\s*$", text, re.M):
             raise ValueError("Missing terminal OpenCFD evidence: " + stage)
     if result is None:
         if len(steps) != len(commands):

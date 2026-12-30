@@ -39,7 +39,7 @@ wsl --install -d Ubuntu-24.04
 Once that distribution is ready, from the repository root:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\aero\whisper\scripts\Start-Whisper.ps1 -SetupSlipstream -Distribution Ubuntu-24.04
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\aero\whisper\scripts\Start-Whisper.ps1 -SetupSlipstream -Distribution Ubuntu
 ```
 
 This explicitly invokes `setup-slipstream-wsl.sh`, installs checksum-pinned
@@ -124,7 +124,7 @@ origin. Source hashes are checked before startup. Never expose the port remotely
 In the configured Linux/WSL environment:
 
 ```bash
-export WHISPER_NATIVE_OPENFOAM=/usr/lib/openfoam/openfoam2606
+export WHISPER_NATIVE_OPENFOAM=/opt/OpenFOAM/OpenFOAM-v2612
 python -m pytest tests/test_native_slipstream_acceptance.py -ra
 ```
 
@@ -133,7 +133,7 @@ for a second solve and checks a portable evidence roundtrip. Run from an install
 source checkout with test/engine extras. The helper can also be invoked directly:
 
 ```bash
-python examples/native_slipstream_smoke.py --root /usr/lib/openfoam/openfoam2606 --output /home/YOUR_USER/whisper-smoke-001
+python examples/native_slipstream_smoke.py --root /opt/OpenFOAM/OpenFOAM-v2612 --output /home/YOUR_USER/whisper-smoke-001
 ```
 
 Choose a fresh output directory. See [verification](VALIDATION_010.md) for limits.
